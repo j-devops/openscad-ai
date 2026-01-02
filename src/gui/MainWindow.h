@@ -284,6 +284,7 @@ private slots:
   void onFontListDockVisibilityChanged(bool isVisible);
   void onViewportControlDockVisibilityChanged(bool isVisible);
   void onParametersDockVisibilityChanged(bool isVisible);
+  void onAIAssistantDockVisibilityChanged(bool isVisible);
 
   void on_editActionInsertTemplate_triggered();
   void on_editActionFoldAll_triggered();

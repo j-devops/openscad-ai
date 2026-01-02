@@ -111,6 +111,7 @@
 #include "glview/preview/ThrownTogetherRenderer.h"
 #include "glview/RenderSettings.h"
 #include "gui/AboutDialog.h"
+#include "gui/AIAssistant.h"
 #include "gui/CGALWorker.h"
 #include "gui/Editor.h"
 #include "gui/Dock.h"
@@ -290,7 +291,8 @@ MainWindow::MainWindow(const QStringList& filenames) : rubberBandManager(this)
            {errorLogDock, _("Error-Log"), "view/hideErrorLog"},
            {animateDock, _("Animate"), "view/hideAnimate"},
            {fontListDock, _("Font List"), "view/hideFontList"},
-           {viewportControlDock, _("Viewport-Control"), "view/hideViewportControl"}};
+           {viewportControlDock, _("Viewport-Control"), "view/hideViewportControl"},
+           {aiAssistantDock, _("AI Assistant"), "view/hideAIAssistant"}};
 
   this->versionLabel = nullptr;  // must be initialized before calling updateStatusBar()
   updateStatusBar(nullptr);
@@ -772,6 +774,8 @@ MainWindow::MainWindow(const QStringList& filenames) : rubberBandManager(this)
                    &MainWindow::onFontListDockVisibilityChanged);
   QObject::connect(viewportControlDock, &Dock::visibilityChanged, this,
                    &MainWindow::onViewportControlDockVisibilityChanged);
+  QObject::connect(aiAssistantDock, &Dock::visibilityChanged, this,
+                   &MainWindow::onAIAssistantDockVisibilityChanged);
   QObject::connect(parameterDock, &Dock::visibilityChanged, this,
                    &MainWindow::onParametersDockVisibilityChanged);
 
@@ -3297,6 +3301,16 @@ void MainWindow::onParametersDockVisibilityChanged(bool isVisible)
   }
 }
 
+void MainWindow::onAIAssistantDockVisibilityChanged(bool isVisible)
+{
+  if (isVisible) {
+    aiAssistantDock->raise();
+    aiAssistantWidget->setFocus();
+    // Update the AI assistant with the current editor
+    aiAssistantWidget->setEditor(activeEditor);
+  }
+}
+
 // Use the sender's to detect if we are moving forward/backward in docks
 // and search for the next dock to "activate" or "emphasize"
 // If no dock can be found, returns the first one.
@@ -3449,6 +3463,10 @@ void MainWindow::onTabManagerEditorChanged(EditorInterface *newEditor)
   animateDock->setNameSuffix(name);
   fontListDock->setNameSuffix(name);
   viewportControlDock->setNameSuffix(name);
+  aiAssistantDock->setNameSuffix(name);
+
+  // Update the AI assistant with the new editor
+  aiAssistantWidget->setEditor(newEditor);
 
   // If there is no renderedEditor we request for a new preview if the
   // auto-reload is enabled.

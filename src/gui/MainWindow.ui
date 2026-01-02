@@ -683,6 +683,36 @@
     </layout>
    </widget>
   </widget>
+  <widget class="Dock" name="aiAssistantDock">
+   <property name="windowTitle">
+    <string>AI Assistant</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="aiAssistantDockContents">
+    <property name="focusPolicy">
+     <enum>Qt::StrongFocus</enum>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_AI">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="AIAssistant" name="aiAssistantWidget" native="true"/>
+     </item>
+    </layout>
+   </widget>
+  </widget>
   <action name="fileActionNew">
    <property name="icon">
     <iconset theme="chokusen-new">
@@ -1675,6 +1705,12 @@
    <class>FontList</class>
    <extends>QWidget</extends>
    <header>gui/FontList.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AIAssistant</class>
+   <extends>QWidget</extends>
+   <header>gui/AIAssistant.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
